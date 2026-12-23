@@ -1,6 +1,6 @@
 # DARM MK2
 ### Created By: The Matter Forge
-#### **Date:** 12/14/26
+#### PROJECT PERIOD: 12/2026 - Present
 
 <img src="photos/showcase.jpg" width="50%">
 
