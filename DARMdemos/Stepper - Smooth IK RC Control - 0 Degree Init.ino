@@ -1,3 +1,8 @@
+// This is a test for DARM-MK2
+// It is for controlling the cartesian position of the end effector.
+// CH1 for the X axis and CH2 for the Y axis
+//Homing position requirement. BOTH links should be positioned at absolute 0 (both links pointing straight to the right) before uploading the code.
+
 #include <AccelStepper.h>
 
 // MOTOR PINS

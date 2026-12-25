@@ -1,3 +1,7 @@
+// This is a test for DARM-MK2
+// It is for controlling the angles of the robot CH1 for link 1 and CH2 for link 2
+// Start position does not matter as there is no homing sequence. 
+
 #include <AccelStepper.h>
 
 // ---------------- MOTOR PINS ----------------
@@ -11,6 +15,10 @@
 
 #define CH1_RECEIVER_PIN 18
 #define CH2_RECEIVER_PIN 19
+
+// ---------------- STEPPER SETTINGS ----------------
+
+#define STEPS_PER_REVOLUTION 1600.0
 
 // ---------------- STEPPERS ----------------
 
@@ -79,15 +87,13 @@ void loop() {
   float speed1 = 0, speed2 = 0;
   unsigned long currentTime = millis();
 
-  // MOTOR 1
+// MOTOR 1 - CONTROLLED BY CHANNEL 2
+if (ch2Time != 0 && currentTime - ch2Time < 250)
+  speed1 = (ch2 > 1470 && ch2 < 1530) ? 0 : map(ch2, 1000, 2000, -1500, 1500);
 
-  if (ch1Time != 0 && currentTime - ch1Time < 250)
-    speed1 = (ch1 > 1470 && ch1 < 1530) ? 0 : map(ch1, 1000, 2000, -1500, 1500);
-
-  // MOTOR 2
-
-  if (ch2Time != 0 && currentTime - ch2Time < 250)
-    speed2 = (ch2 > 1470 && ch2 < 1530) ? 0 : map(ch2, 1000, 2000, -1500, 1500);
+// MOTOR 2 - CONTROLLED BY CHANNEL 1
+if (ch1Time != 0 && currentTime - ch1Time < 250)
+  speed2 = (ch1 > 1470 && ch1 < 1530) ? 0 : map(ch1, 1000, 2000, -1500, 1500);
 
   speed1 = constrain(speed1, -1500, 1500);
   speed2 = constrain(speed2, -1500, 1500);
@@ -99,4 +105,32 @@ void loop() {
 
   stepper1.runSpeed();
   stepper2.runSpeed();
+
+  // ---------------- POSITION TRACKING ----------------
+
+  long steps1 = stepper1.currentPosition();
+  long steps2 = stepper2.currentPosition();
+
+  float angle1 = (steps1 * 360.0) / STEPS_PER_REVOLUTION;
+  float angle2 = (steps2 * 360.0) / STEPS_PER_REVOLUTION;
+
+  // ---------------- SERIAL MONITOR ----------------
+
+  static unsigned long lastPrint = 0;
+
+  // if (millis() - lastPrint >= 200) {
+  //   lastPrint = millis();
+
+  //   Serial.print("Motor 1 | Steps: ");
+  //   Serial.print(steps1);
+  //   Serial.print(" | Angle: ");
+  //   Serial.print(angle1, 2);
+  //   Serial.print(" degrees");
+
+  //   Serial.print(" || Motor 2 | Steps: ");
+  //   Serial.print(steps2);
+  //   Serial.print(" | Angle: ");
+  //   Serial.print(angle2, 2);
+  //   Serial.println(" degrees");
+  // }
 }

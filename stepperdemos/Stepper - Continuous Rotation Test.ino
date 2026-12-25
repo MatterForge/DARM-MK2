@@ -1,3 +1,7 @@
+// This is a basic stepper motor test for testing if a stepper motor is wired and stepping properly
+// The code simply creates the stepper using AccelStepper, and the slowly rotates it.
+// The code also reads the RC signal from channel 1 and prints the pulse width to the serial monitor for debugging purposes.
+
 #include <AccelStepper.h>
  
 // Define stepper pins

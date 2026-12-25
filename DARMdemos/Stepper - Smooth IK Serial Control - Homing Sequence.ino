@@ -1,3 +1,9 @@
+//So long as link 1 and link 2 are set to zero degrees, the robot will home properly. The homing sequence will move link 2 first, then link 1.
+//The robot will not move until the homing sequence is complete. The robot will not move if the homing sequence fails. 
+//The robot can be controlled via serial commands in the format "X,Y" where X and Y are the target coordinates in mm. 
+//The robot will not move to targets outside of its physical workspace. The robot will print its current position to the serial monitor every 500ms.
+//Send commands in the format "X,Y" where X and Y are the target coordinates in mm. The robot will not move to targets outside of its physical workspace.
+//The robot will print its current position to the serial monitor every 500ms.
 
 #include <AccelStepper.h>
 

@@ -1,3 +1,9 @@
+//This is a test for a stepper motor and RC control signal interrupt. 
+//Ch1 controls the motor and the code uses interrupts to read the RC signal. The motor will stop if the RC signal is lost for more than 250ms.
+//The code uses AccelStepper library to control the stepper motor. The motor speed is mapped from the RC signal pulse width (1000-2000us) to a speed range (-1000 to 1000 steps/sec).
+//A deadband is implemented around the center position (1470-1530us) to prevent jitter when the joystick is near the center.
+//The code also prints the RC signal pulse width to the serial monitor for debugging purposes.
+
 #include <AccelStepper.h>
 
 #define STEP_PIN 3

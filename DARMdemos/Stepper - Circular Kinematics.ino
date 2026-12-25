@@ -1,3 +1,6 @@
+//Starting position for link1 & 2 do not matter.
+//Circular kinematic control scheme means that the robot will move in a circular path for ch1 and a linear path perpendicular to the base for CH2.
+//The robot WILL move to targets outside of its physical workspace so be careful. The robot will print its current position to the serial monitor every 500ms.
 
 #include <AccelStepper.h>
 #include <math.h>
@@ -56,10 +59,10 @@ const float STEPS_PER_METER =
 // MOVEMENT LIMITS
 // ==========================================
 
-const float MAX_LINEAR_SPEED = 0.50;  // m/s
-const float MAX_TURN_SPEED = 2.0;     // rad/s
+const float MAX_LINEAR_SPEED = 0.25;  // m/s
+const float MAX_TURN_SPEED = 0.5;     // rad/s
 
-const float MAX_STEP_SPEED = 1500;
+const float MAX_STEP_SPEED = 1000;
 
 // ==========================================
 // RECEIVER VARIABLES
