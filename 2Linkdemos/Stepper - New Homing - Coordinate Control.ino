@@ -1,3 +1,6 @@
+// Home start position doesn't matter. There are weird probnlems if the robot is already at the home position when homing starts. Both links should be moved to 0 absolute when unsure
+// Seems to home fine from the home position
+
 #include <AccelStepper.h>
 
 // =====================================================
